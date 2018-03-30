@@ -14,6 +14,7 @@ Before you begin work on the assignments, make sure you have all of the prerequi
 * Have installed the latest version of the **Azure SDK**
 * Have installed the **Azure Functions and Web Jobs Tools** Visual Studio extension and other [Azure Functions prerequisites](https://docs.microsoft.com/en-us/azure/azure-functions/functions-develop-vs#prerequisites)
 * Updated to .NET Framework 4.6.2
+* Optional: Install [Storage Explorer](https://azure.microsoft.com/en-us/features/storage-explorer/)
 ​
 ## Get started
 
