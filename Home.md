@@ -1,4 +1,4 @@
-This is a collection of workshop assignments that was given during NNUG's Global Azure Bootcamp 2018 @ Bouvet on 21nd of April 2018.
+This is a collection of workshop assignments that was given during NNUG's Global Azure Bootcamp 2018 @ Bouvet on 21st of April 2018.
 
 ## Overview of assignments
 
