@@ -16,4 +16,4 @@ Before you begin work on the assignments, make sure you have all of the prerequi
 ​
 ## Get started
 
-[Proceed to the assignments](https://github.com/HenrikWM/NNUG_GAB2018/wiki)
+[Proceed to the assignments](https://github.com/HenrikWM/NNUG_GAB2018/wiki/assignments)
