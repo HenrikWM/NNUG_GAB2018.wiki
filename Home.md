@@ -14,3 +14,6 @@ Before you begin work on the assignments, make sure you have all of the prerequi
 * Have installed the latest version of the **Azure SDK**
 * .NET Framework 4.6 or higher
 ​
+## Get started
+
+[Proceed to the assignments](https://github.com/HenrikWM/NNUG_GAB2018/wiki)
