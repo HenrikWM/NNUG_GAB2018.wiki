@@ -83,10 +83,10 @@ The functions are deployed with Function-authorization, meaning we can use a que
 
 #### Configure CORS
 
-We need to allow the web app to do HTTP-requests against the functions.
+We need to allow the web app to do HTTP-requests against the functions. We will use a simple wildcard for now, do not run this in production-scenarios!
 
 1. Click on the **Platform features** tab, and click on the **CORS** link under **API** title.
-2. Add the URL of the web app: `https://nnuggab2018<your initials>web.azurewebsites.net` and `http://nnuggab2018<your initials>web.azurewebsites.net`.
+2. Delete the existing entries and add a new with only `*`.
 3. Click **Save**.
 
 ### Add publish profile for Release
