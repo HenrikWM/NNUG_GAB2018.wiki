@@ -56,8 +56,12 @@ We need to allow the web app to do requests against Blob Containers in the Azure
 2. Add a simple "Allow all" whitelist rule (don't to this for real-life production-use!):
 
 `Allowed origins`: `*`
-`Allowed origins`: `*`
-`Allowed origins`: `*`
+`Allowed verbs`: `<select all>`
+`Allowed headers`: `*`
+`Exposed headers`: `*`
+`Maximum age`: `3600`
+
+3. Click **Save**.
 
 ### Functions App Service url
 
@@ -68,12 +72,22 @@ We need to allow the web app to do requests against Blob Containers in the Azure
 
 ### Functions key
 
+#### Copy default key app setting
+
 The functions are deployed with Function-authorization, meaning we can use a query string or a custom HTTP-header to send a key for authorizing the client's request. The application will use a custom header and get the key from the app setting you provide.
 
 1. On the same page as the previous step, click on **Function App Settings**.
 2. Under **Host Keys**, copy the `default` key.
 3. Paste the key into your `FunctionsKey` app setting in `HiddenAppSettings.Release.config`.
 4. Leave the `FunctionsKey` empty in `HiddenAppSettings.config` as it will not be used during local development.
+
+#### Configure CORS
+
+We need to allow the web app to do HTTP-requests against the functions.
+
+1. Click on the **Platform features** tab, and click on the **CORS** link under **API** title.
+2. Add the URL of the web app: `https://nnuggab2018<your initials>web.azurewebsites.net` and `http://nnuggab2018<your initials>web.azurewebsites.net`.
+3. Click **Save**.
 
 ### Add publish profile for Release
 
@@ -133,16 +147,6 @@ We will use the same connection string for simplicity.
 *Helpful tip: since this dialog has some UX-issues, have a separate file open with `local.settings.json` for easier copy-pasting.*
 
 5. Click **Publish** to publish the functions.
-
-## Add required CORS settings for the functions
-
-1. In the [Azure Portal](https://portal.azure.com), navigate to your Functions App Service `nnuggab2018<your initials>functions`.
-2. Click on the **Platform features** tab, and click on the **CORS** link under **API** title.
-3. Add the URL to your web app: `https://nnuggab2018<your initials>web.azurewebsites.net` and `http://nnuggab2018<your initials>web.azurewebsites.net`.
-
-## Add required CORS settings for the web app in Azure Storage
-
-
 
 ## Run the apps locally
 
