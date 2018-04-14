@@ -8,7 +8,7 @@ This section will guide you through setting up the Azure resources needed to run
 
 First make sure you have the NuGet provider.
 
-1. Run: `Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force'`
+1. Run: `Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force`
 
 Then install the Azure Powershell command line tooling:
 
