@@ -156,7 +156,10 @@ We will use the same connection string for simplicity.
 4. `GAB.ImageProcessingPipeline.Web` should have Action `Start`.
 5. Click **Ok** and press F5.
 6. In a browser, navigate to `http://localhost:52116/Upload` and try uploading an image.
-7. In a while images should start to appear as they are processed. Also, look in the Azure Functions command-window to see output from the functions.
+
+*Helpful tip: open dev-console and watch log messages output progress and status*
+
+7. Images will start to appear as they are processed. Also, look in the Azure Functions command-window to see output from the functions as they process the images.
 
 ## Run the apps remote
 
