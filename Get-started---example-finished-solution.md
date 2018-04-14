@@ -1,4 +1,4 @@
-# How to deploy and run the example
+# How to deploy the finished example solution
 
 This section will guide you through setting up the Azure resources needed to run the example solution.
 
@@ -32,7 +32,7 @@ In the `deploy` folder we have 3 files used to automate the deployment of the ap
 2. Open `parameters.json` and enter your initials where instructed.
 3. Open a Powershell-window and navigate to `deploy` in the git checkout directory.
 4. Run: `Set-ExecutionPolicy RemoteSigned` to allow script to run.
-5. Run: `.\deploy.ps1 -subscriptionId 021b8c4c-f06e-465d-823d-cd68da944c0e -resourceGroupName nnug-gab2018-xxx -resourceGroupLocation "West Europe"`. When prompted, use **Deployment name: ARM-deploy**
+5. Run: `.\deploy.ps1 -subscriptionId 021b8c4c-f06e-465d-823d-cd68da944c0e -resourceGroupName nnug-gab2018-xxx -resourceGroupLocation "West Europe"`. Enter **Deployment name: ARM-deploy**. Then use your Azure account to log in.
 
 The script will run, and after a few moments all of the resources you need will be ready.
 
@@ -44,7 +44,7 @@ Your resources will look similar to this:
 **Functions App service**: `nnuggab2018<your initials>functions`
 **App service plan**: `nnug-gab2018-<your initials>`
 
-When you deploy from Visual Studio later on, use these
+*Note: When you deploy from Visual Studio later on, select the function and website app services by selecting the **Select existing** radio button in the **Pick a publish target->Azure App Service** window.*
 
-## Build the code and deploy your application
+Continue to [configure and deploy from Visual Studio](ef) to deploy the application
 
