@@ -4,6 +4,24 @@ This section will guide you through setting up the Azure resources needed to run
 
 ## Setup required Azure resources
 
+### Configure Azure powershell
+
+First make sure you have the NuGet provider.
+
+1. Run: `Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force'`
+
+Then install the Azure Powershell command line tooling:
+
+2. Run: `Install-Module -Name AzureRM`
+3. Run: `Install-Module -Name Azure`
+
+If you already know you have these modules install, you might want to update them:
+
+2. Run: `Update-Module -Name AzureRM`
+3. Run: `Update-Module -Name Azure`
+
+### Run deploy-scripts with Powershell
+
 In the `deploy` folder we have 3 files used to automate the deployment of the application using **Azure Resource Management**.
 
 * `deploy.ps1`: the powershell-script used to orchestrate the deploy
@@ -12,9 +30,9 @@ In the `deploy` folder we have 3 files used to automate the deployment of the ap
 
 1. Clone this repo using HTTPS or SSH: `git clone <repo url>`
 2. Open `parameters.json` and enter your initials where instructed.
-2. Open a Powershell-window and navigate to `deploy` in the git checkout directory.
-3. Run: `Set-ExecutionPolicy RemoteSigned` to allow script to run.
-4. Run: `.\deploy.ps1 -subscriptionId 021b8c4c-f06e-465d-823d-cd68da944c0e -resourceGroupName nnug-gab2018-xxx -resourceGroupLocation "West Europe"`
+3. Open a Powershell-window and navigate to `deploy` in the git checkout directory.
+4. Run: `Set-ExecutionPolicy RemoteSigned` to allow script to run.
+5. Run: `.\deploy.ps1 -subscriptionId 021b8c4c-f06e-465d-823d-cd68da944c0e -resourceGroupName nnug-gab2018-xxx -resourceGroupLocation "West Europe"`. When prompted, use **Deployment name: ARM-deploy**
 
 The script will run, and after a few moments all of the resources you need will be ready.
 
