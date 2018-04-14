@@ -43,9 +43,13 @@ The script will run for a few moments and when complete all of the resources you
 Your resources will look similar to this:
 
 **Resource group name**: `nnug-gab2018-<your initials>`
+
 **Storage account**: `nnuggab2018<your initials>`
+
 **Website App service**: `nnuggab2018<your initials>web`
+
 **Functions App service**: `nnuggab2018<your initials>functions`
+
 **App service plan**: `nnug-gab2018-<your initials>`
 
 *Note: When you deploy from Visual Studio later on, select these function and website app services by selecting the **Select existing** radio button in the **Pick a publish target->Azure App Service** window. Creating new resources are not neccessary as you've just created them with the deploy-script*.
