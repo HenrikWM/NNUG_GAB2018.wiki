@@ -31,10 +31,14 @@ In the `deploy` folder we have 3 files used to automate the deployment of the ap
 1. Clone this repo using HTTPS or SSH: `git clone <repo url>`
 2. Open `parameters.json` and enter your initials where instructed.
 3. Open a Powershell-window and navigate to `deploy` in the git checkout directory.
-4. Run: `Set-ExecutionPolicy RemoteSigned` to allow script to run.
-5. Run: `.\deploy.ps1 -subscriptionId 021b8c4c-f06e-465d-823d-cd68da944c0e -resourceGroupName nnug-gab2018-xxx -resourceGroupLocation "West Europe"`. Enter **Deployment name: ARM-deploy**. Then use your Azure account to log in.
+4. To allow scripts to run, run the command: `Set-ExecutionPolicy RemoteSigned`.
+5. Now run the deploy-script, run: 
 
-The script will run, and after a few moments all of the resources you need will be ready.
+`.\deploy.ps1 -subscriptionId <your subscription id> -resourceGroupName nnug-gab2018-<your initials> -resourceGroupLocation "West Europe"`
+
+When prompted, enter `Deployment name`: `ARM-deploy` and log in with your Azure account.
+
+The script will run for a few moments and when complete all of the resources you need will be ready.
 
 Your resources will look similar to this:
 
@@ -44,7 +48,7 @@ Your resources will look similar to this:
 **Functions App service**: `nnuggab2018<your initials>functions`
 **App service plan**: `nnug-gab2018-<your initials>`
 
-*Note: When you deploy from Visual Studio later on, select the function and website app services by selecting the **Select existing** radio button in the **Pick a publish target->Azure App Service** window.*
+*Note: When you deploy from Visual Studio later on, select these function and website app services by selecting the **Select existing** radio button in the **Pick a publish target->Azure App Service** window. Creating new resources are not neccessary as you've just created them with the deploy-script*.
 
 Continue to [configure and deploy from Visual Studio](ef) to deploy the application
 
