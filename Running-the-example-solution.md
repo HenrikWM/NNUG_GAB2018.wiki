@@ -36,5 +36,15 @@ In the `deploy` folder we have 3 files used to automate the deployment of the ap
 
 The script will run, and after a few moments all of the resources you need will be ready.
 
+Your resources will look similar to this:
+
+**Resource group name**: `nnug-gab2018-<your initials>`
+**Storage account**: `nnuggab2018<your initials>`
+**Website App service**: `nnuggab2018<your initials>web`
+**Functions App service**: `nnuggab2018<your initials>functions`
+**App service plan**: `nnug-gab2018-<your initials>`
+
+When you deploy from Visual Studio later on, use these
+
 ## Build the code and deploy your application
 
