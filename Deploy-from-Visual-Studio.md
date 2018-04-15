@@ -63,7 +63,6 @@ In order to publish the web app we need to create a Publish Profile:
 
 1. In Visual Studio, right-click on the `GAB.ImageProcessingPipeline.Functions` project and select **Publish**
 2. In the **Pick a publish target** window select **Select Existing**, find your `nnuggab2018<your initials>web` app service.
-
-Deploy by clicking on **Publish**.
+3. Click **Ok**.
 
 A browser-window will open the deployed web app once Web Deploy is complete. Test that everything works by uploading an image and watch as processed images appear.
