@@ -99,10 +99,11 @@ For simplicity we'll use the same Azure Storage connection string for all three.
 
 *Note: if you want to use *Azure Cognitive Services* and the *Computer Vision API*, continue. If not, skip this part.*
 
-1. Navigate to [Cognitive Services](https://azure.microsoft.com/en-us/try/cognitive-services/)
-2. Click on *Get API Key* next to *Computer Vision API*.
-3. After accepting terms and landing on the next page, copy the **Endpoint** URL.
-4. Paste the URL into your `CognitiveServicesApiRoot` app setting.
+1. Navigate to [Cognitive Services](https://azure.microsoft.com/en-us/try/cognitive-services/).
+2. Click on *Get API Key* next to *Computer Vision API* and log in with your Azure account.
+3. Accepting terms & conditions.
+4. Copy the **Endpoint** URL.
+5. Paste the URL into your `CognitiveServicesApiRoot` app setting.
 
 ### CognitiveServicesSubscriptionKey
 
