@@ -26,7 +26,7 @@ Tip: Use **Azure Storage Explorer** to watch the files appear in the blob contai
 
 #### Testing functions with a REST-client
 
-Run this request with cURL or use a REST client (Postman) to test the functions by calling the `IngressFunction`:
+Use cURL or any other REST-client to test the functions by calling the `IngressFunction` with the following parameters:
 
 ```git
 curl -X POST \
