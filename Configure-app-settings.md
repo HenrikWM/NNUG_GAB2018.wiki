@@ -1,6 +1,6 @@
-# Configuring required app settings
+# Configure required app settings
 
-This section will guide you through setting up the applications with required configuration in order to run locally and when deployed in Azure.
+This section will guide you through setting up the applications with required app settings in order to run locally and when deployed in Azure.
 
 Open the solution file `src\ImageProcessingPipeline\GAB2018.sln` to get started.
 
@@ -15,7 +15,6 @@ Add a new file `HiddenAppSettings.config` to the root of `GAB.ImageProcessingPip
 ```xml
 <?xml version="1.0"?>
 <appSettings>
-    <add key="APPINSIGHTS_INSTRUMENTATIONKEY" value="## APPLICATION INSIGHTS INSTRUMENTATION KEY ##"/>
     <add key="BlobStorage" value="## AZURE STORAGE CONNECTION STRING ##" />
     <add key="Endpoints.IngressFunction.BaseUrl" value="## INGRESS FUNCTION URL ##" />
     <add key="FunctionsKey" value="## FUNCTIONS KEY ##" />
@@ -25,18 +24,6 @@ Add a new file `HiddenAppSettings.config` to the root of `GAB.ImageProcessingPip
 3. Repeat step 2 with new file: `HiddenAppSettings.Release.config`.
 
 Continue with the next sections to find each app setting.
-
-### Application Insights
-
-We recommended that you create an **Application Insights** application. It will give you detailed information during troubleshooting later on when your application is deployed. 
-
-1. In the [Azure Portal](https://portal.azure.com), click on **Create a resource** in the left menu. Select  **Application Insights**. 
-2. Create with `name`: `nnuggab2018-<your initials>` and existing `resource group`: `nnug-gab2018-<your initials>`. If you haven't created a resource group yet, see the [Setup resources for the example solution](https://github.com/HenrikWM/NNUG_GAB2018/wiki/Setup-the-Azure-resources-for-the-example-solution) guide before proceeding. Leave the rest as default values.
-3. Click on **Create**
-4. Click on your Application Insights application when it's ready. 
-5. Click on the **Overview** menu item on the left-hand side, and find the *Instrumentation Key* setting under **Essentials** and copy the GUID.
-5. Paste the GUID into your `APPINSIGHTS_INSTRUMENTATIONKEY` app setting in `HiddenAppSettings.Release.config`.
-6. Leave the app setting empty in `HiddenAppSettings.config` as Application Insights uses **DeveloperMode** locally.
 
 ### Azure Storage
 
