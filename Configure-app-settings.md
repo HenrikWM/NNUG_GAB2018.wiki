@@ -4,11 +4,11 @@ This section will guide you through setting up the applications with required ap
 
 Open the solution file `src\ImageProcessingPipeline\GAB2018.sln` to get started.
 
-## Add app settings for GAB.ImageProcessingPipeline.Web
+*Security note: Do not check-in sensitive config-files into source control! The config-files used are added to `.gitignore` to prevent check-in of sensitive account details and settings.*
 
-For this ASP.NET MVC web app we use `HiddenAppSettings.config` and `HiddenAppSettings.Release.config` for secret app settings when in `Debug` and `Release` build configuration. Both have been added to `.gitignore`. These files contain the secret app settings sections used by `web.config` when the application is running.
+## App settings for GAB.ImageProcessingPipeline.Web
 
-*Security note: Do not check-in sensitive information into source control! This is one way of avoiding checking in secrets.*
+For this ASP.NET MVC web app we'll use `HiddenAppSettings.config` and `HiddenAppSettings.Release.config` for secret app settings when in `Debug` and `Release` build configuration. These files contain the secret app settings sections used by `web.config` when the application is running.
 
 Add a new file `HiddenAppSettings.config` to the root of `GAB.ImageProcessingPipeline.Web` and copy/paste in:
 
@@ -78,7 +78,7 @@ We need to allow the web app to do HTTP-requests against the functions. We will 
 2. Delete the existing entries and add a new with only `*`.
 3. Click **Save**.
 
-## Add required configuration to GAB.ImageProcessingPipeline.Functions
+## App settings for GAB.ImageProcessingPipeline.Functions
 
 1. Add a new file to the root of `GAB.ImageProcessingPipeline.Functions`: `local.settings.json` and paste in:
 
