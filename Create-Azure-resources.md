@@ -78,8 +78,6 @@ When complete, open the [Azure portal](https://portal.azure.com) and find the re
 **App service plan**: 
 `nnug-gab2018-<your initials>`
 
-*Note: When you deploy from Visual Studio later on, select these function and website app services by selecting the **Select existing** radio button in the **Pick a publish target->Azure App Service** window. Creating new resources are not necessary as you've just created them here with the deploy-script*.
-
 If everything looks good, congratulations! You are ready to begin the [assignments](https://github.com/HenrikWM/NNUG_GAB2018/wiki/Assignments).
 
 ## Troubleshooting
