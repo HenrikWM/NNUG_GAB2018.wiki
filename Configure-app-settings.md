@@ -10,18 +10,7 @@ Open the solution file `src\ImageProcessingPipeline\GAB2018.sln` to get started.
 
 For this ASP.NET MVC web app we'll use `HiddenAppSettings.config` and `HiddenAppSettings.Release.config` for secret app settings when in `Debug` and `Release` build configuration. These files contain the secret app settings sections used by `web.config` when the application is running.
 
-Add a new file `HiddenAppSettings.config` to the root of `GAB.ImageProcessingPipeline.Web` and copy/paste in:
-
-```xml
-<?xml version="1.0"?>
-<appSettings>
-    <add key="BlobStorage" value="## AZURE STORAGE CONNECTION STRING ##" />
-    <add key="Endpoints.IngressFunction.BaseUrl" value="## INGRESS FUNCTION URL ##" />
-    <add key="FunctionsKey" value="## FUNCTIONS KEY ##" />
-</appSettings>
-```
-
-Repeat the previous step with the file: `HiddenAppSettings.Release.config`.
+At the root of `GAB.ImageProcessingPipeline.Web` make two copies of the existing file `HiddenAppSettings.config.example`, and rename them to `HiddenAppSettings.config` and `HiddenAppSettings.Release.config`.
 
 Continue with the next sections to find each app setting.
 
