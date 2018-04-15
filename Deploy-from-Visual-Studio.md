@@ -30,7 +30,7 @@ Use `curl` or any other REST-client to test the functions by calling the `Ingres
 curl -X POST \
   https://nnuggab2018<your initials>functions.azurewebsites.net/api/ingress \
   -H 'Cache-Control: no-cache' \
-  -H 'Content-Type: multipart/form-data' \
+  -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
   -H 'x-functions-key: <your function key>' \
   -F 'file=@<path to your image file>'
 ```
@@ -44,13 +44,13 @@ The `x-functions-key` header is only required when testing the deployed function
 In order to publish the functions we need to create a Publish Profile and specify Release settings:
 
 1. In Visual Studio, right-click on the `GAB.ImageProcessingPipeline.Functions` project and select **Publish**
-2. In the **Pick a publish target** window select **Select Existing**, find your `nnuggab2018<your initials>functions` app service.
+2. In the **Pick a publish target** window select **Select Existing**, find your `nnuggab2018<your initials>functions` app service and click **Ok**.
 
-The Publish Profile has been created. Now to add the required app settings:
+The Publish Profile will now be created. When complete, add the required app settings:
 
 1. Click on **Manage Application Settings**.
 2. Copy each of the app settings from your `local.settings.json`.
-   * *Helpful tip: since this dialog has some UX-issues, have a separate file open with `local.settings.json` for easier copy-pasting.*
+   * *Helpful tip: since this dialog has some UX-issues, have the file `local.settings.json` open in another text-editor for easier copy-pasting.*
 3. Click **Ok**.
 
 Now that the settings are ready, deploy by clicking on **Publish**.
