@@ -6,7 +6,13 @@
 
 ### Get started
 
-Clone the [GAB2018-repository](https://github.com/HenrikWM/NNUG_GAB2018) and checkout the `start-here` branch. 
+Clone the repository and checkout the `start-here` branch:
+
+```git
+git clone https://github.com/HenrikWM/NNUG_GAB2018
+
+git checkout start-here
+```
 
 The `master` branch contains a final solution reference if you need inspiration or get stuck. It contains example functions for: image scaling, EXIF-extraction, image matrixes, Cognitive Services tags & categories and more.
 
