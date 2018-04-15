@@ -86,21 +86,6 @@ cd src\ImageProcessingPipeline\GAB.ImageProcessingPipeline.Functions
 copy local.settings.json.example local.settings.json
 ```
 
-Add a new file `local.settings.json` to the root of `GAB.ImageProcessingPipeline.Functions` and copy/paste in:
-
-```json
-{
-    "IsEncrypted": false,
-    "Values": {
-        "AzureWebJobsStorage": "## AZURE STORAGE CONNECTION STRING ##",
-        "AzureWebJobsDashboard": "## AZURE STORAGE CONNECTION STRING ##",
-        "BlobStorage": "## AZURE STORAGE CONNECTION STRING ##",
-        "CognitiveServicesSubscriptionKey": "## COGNITIVE SERVICES SUBSCRIPTION KEY ##",
-        "CognitiveServicesApiRoot": "## API URL TO COGNITIVE SERVICES ##"
-    }
-}
-```
-
 Continue with the next sections to find each app setting.
 
 ### AzureWebJobsStorage, AzureWebJobsDashboard and BlobStorage
