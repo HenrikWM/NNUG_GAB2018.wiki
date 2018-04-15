@@ -2,14 +2,15 @@
 
 This section will guide you through setting up the applications with required configuration in order to run locally and when deployed in Azure.
 
+Open the solution file `src\ImageProcessingPipeline\GAB2018.sln` to get started.
+
 ## Add app settings for GAB.ImageProcessingPipeline.Web
 
 For this ASP.NET MVC web app we use `HiddenAppSettings.config` and `HiddenAppSettings.Release.config` for secret app settings when in `Debug` and `Release` build configuration. Both have been added to `.gitignore`. These files contain the secret app settings sections used by `web.config` when the application is running.
 
 *Security note: Do not check-in sensitive information into source control! This is one way of avoiding checking in secrets.*
 
-1. In Visual Studio, open the solution file: `src\ImageProcessingPipeline\GAB2018.sln`.
-2. Add a new file to the root of `GAB.ImageProcessingPipeline.Web`: `HiddenAppSettings.config` and paste in:
+Add a new file `HiddenAppSettings.config` to the root of `GAB.ImageProcessingPipeline.Web` and copy/paste in:
 
 ```xml
 <?xml version="1.0"?>
@@ -90,12 +91,6 @@ We need to allow the web app to do HTTP-requests against the functions. We will 
 2. Delete the existing entries and add a new with only `*`.
 3. Click **Save**.
 
-### Add publish profile for Release
-
-1. In Visual Studio, right-click on the `GAB.ImageProcessingPipeline.Web` project and select **Publish**
-2. In the **Pick a publish target** window select **Select Existing**, find your `nnuggab2018<your initials>web` app service.
-3. Click **Publish** to publish the web app.
-
 ## Add required configuration to GAB.ImageProcessingPipeline.Functions
 
 1. Add a new file to the root of `GAB.ImageProcessingPipeline.Functions`: `local.settings.json` and paste in:
@@ -137,31 +132,3 @@ We will use the same connection string for simplicity.
 
 1. On the same page as step 4 in the previous section, copy the **Key 1**.
 2. Past the key into your `CognitiveServicesSubscriptionKey` app setting.
-
-### Add publish profile and app settings for Release
-
-1. In Visual Studio, right-click on the `GAB.ImageProcessingPipeline.Functions` project and select **Publish**
-2. In the **Pick a publish target** window select **Select Existing**, find your `nnuggab2018<your initials>functions` app service.
-3. Click on **Manage Application Settings**.
-4. Add each of the app settings from your `local.settings.json`.
-
-*Helpful tip: since this dialog has some UX-issues, have a separate file open with `local.settings.json` for easier copy-pasting.*
-
-5. Click **Publish** to publish the functions.
-
-## Run the apps locally
-
-1. In Visual Studio, right-click on the solution and select **Set StartUp Projects**
-2. Select **Multiple startup projects**.
-3. `GAB.ImageProcessingPipeline.Functions` should have Action `Start without debugging`.
-4. `GAB.ImageProcessingPipeline.Web` should have Action `Start`.
-5. Click **Ok** and press F5.
-6. In a browser, navigate to `http://localhost:52116/Upload` and try uploading an image.
-
-*Helpful tip: open dev-console and watch log messages output progress and status*
-
-7. Images will start to appear as they are processed. Also, look in the Azure Functions command-window to see output from the functions as they process the images.
-
-## Run the apps remote
-
-1. 
