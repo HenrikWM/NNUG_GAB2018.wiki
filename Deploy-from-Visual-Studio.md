@@ -21,16 +21,22 @@ Images will start to appear as they are processed. Also, look in the Azure Funct
 * Watch the Azure Functions command-window for logging output from the functions when debugging
 * Click on the **Application Insights** button at the top-toolbar to get instrumentation for `GAB.ImageProcessingPipeline.Web` in the current debugging-session.
 
+#### Testing functions with a REST-client
+
+Run this request with cURL or use a REST client (Postman) to test the functions by calling the `IngressFunction`:
+
+```git
+curl -X POST \
+  https://nnuggab2018<your initials>functions.azurewebsites.net/api/ingress \
+  -H 'Cache-Control: no-cache' \
+  -H 'Content-Type: multipart/form-data' \
+  -H 'x-functions-key: <your function key>' \
+  -F 'file=@<path to your image file>'
+```
+
+The `x-functions-key` header is only required when testing the deployed function in Azure.
+
 ## Azure deploy
-
-## Deploy GAB.ImageProcessingPipeline.Web
-
-In order to publish the web app we need to create a Publish Profile:
-
-1. In Visual Studio, right-click on the `GAB.ImageProcessingPipeline.Functions` project and select **Publish**
-2. In the **Pick a publish target** window select **Select Existing**, find your `nnuggab2018<your initials>web` app service.
-
-Deploy by clicking on **Publish**.
 
 ## Deploy GAB.ImageProcessingPipeline.Functions
 
@@ -47,3 +53,16 @@ The Publish Profile has been created. Now to add the required app settings:
 3. Click **Ok**.
 
 Now that the settings are ready, deploy by clicking on **Publish**.
+
+You can test the function by using any REST-client, see the section **Testing functions with a REST-client** earlier on this page.
+
+## Deploy GAB.ImageProcessingPipeline.Web
+
+In order to publish the web app we need to create a Publish Profile:
+
+1. In Visual Studio, right-click on the `GAB.ImageProcessingPipeline.Functions` project and select **Publish**
+2. In the **Pick a publish target** window select **Select Existing**, find your `nnuggab2018<your initials>web` app service.
+
+Deploy by clicking on **Publish**.
+
+A browser-window will open the deployed web app once Web Deploy is complete. Test that is works by uploading an image and watch as processed images appear.
