@@ -2,7 +2,7 @@ This is a collection of workshop assignments that was given during NNUG's Global
 
 ## Overview of assignments
 
-* Use products and services in Microsoft Azure to create a quiz application with components for questions and answers, scoring, diploma-generation, social media sharing and more. 
+* Use services in Microsoft Azure to create a serverless image processing pipeline with Azure Functions.
 
 ## Before you begin
 
