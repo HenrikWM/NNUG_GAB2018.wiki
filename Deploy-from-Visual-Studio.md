@@ -1,6 +1,6 @@
 # Deploying the services from Visual Studio
 
-Make sure you have configured [the required app settings](https://github.com/HenrikWM/NNUG_GAB2018/wiki/Configure-app-settings) on both `GAB.ImageProcessingPipeline.Web` and `GAB.ImageProcessingPipeline.Functions` before proceeding.
+Make sure you have [created the required Azure resources](https://github.com/HenrikWM/NNUG_GAB2018/wiki/Create-Azure-resources) and configured [the required app settings](https://github.com/HenrikWM/NNUG_GAB2018/wiki/Configure-app-settings) on both `GAB.ImageProcessingPipeline.Web` and `GAB.ImageProcessingPipeline.Functions` before proceeding.
 
 ## Local deploy
 
@@ -11,9 +11,12 @@ In order to run locally and debugging the web app and functions, we can run with
    * `GAB.ImageProcessingPipeline.Functions` should have **Action**: `Start without debugging`.
    * `GAB.ImageProcessingPipeline.Web` should have **Action**: `Start`.
 5. Click **Ok** and press F5.
-6. In a browser, navigate to `http://localhost:52116/Upload` and try uploading an image.
+6. In a browser, navigate to `http://localhost:52116` and try uploading an image to test that everything is working.
 
-Images will start to appear as they are processed. Also, look in the Azure Functions command-window to see output from the functions as they process the images.
+Images will start to appear as they are processed. 
+
+Tip: View the Azure Functions command-window to see output from the functions as they process the images.
+Tip: Use **Azure Storage Explorer** to watch the files appear in the blob containers as they are processed by the functions.
 
 ### Debugging tips
 
@@ -65,4 +68,4 @@ In order to publish the web app we need to create a Publish Profile:
 
 Deploy by clicking on **Publish**.
 
-A browser-window will open the deployed web app once Web Deploy is complete. Test that is works by uploading an image and watch as processed images appear.
+A browser-window will open the deployed web app once Web Deploy is complete. Test that everything works by uploading an image and watch as processed images appear.
