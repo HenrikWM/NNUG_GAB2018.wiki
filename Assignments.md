@@ -10,7 +10,7 @@ Clone the [GAB2018-repository](https://github.com/HenrikWM/NNUG_GAB2018) and che
 
 The `master` branch contains a final solution reference if you need inspiration or get stuck. It contains example functions for: image scaling, EXIF-extraction, image matrixes, Cognitive Services tags & categories and more.
 
-## Assignment 1 - Deploying web app and functions to Azure
+## Assignment 1 - Deploying the web app and functions to Azure
 
 **Take-away**: You will have published the ASP.NET MVC web application and Azure Functions to Azure using Web Deploy from Visual Studio. 
 
