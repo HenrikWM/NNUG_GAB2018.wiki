@@ -77,14 +77,7 @@ We need to allow the web app to do HTTP-requests against the functions. We will 
 
 ## App settings for GAB.ImageProcessingPipeline.Functions
 
-In a command-line window, run:
-
-```shell
-cd src\ImageProcessingPipeline\GAB.ImageProcessingPipeline.Functions
-
-# Create config-file by copying from the example config-file
-copy local.settings.json.example local.settings.json
-```
+In Visual Studio at the project root, rename the `local.settings.json.example` file to `local.settings.json`.
 
 Continue with the next sections to find each app setting.
 
