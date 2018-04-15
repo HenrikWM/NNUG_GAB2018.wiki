@@ -15,7 +15,7 @@ Before you begin work on the assignments, make sure you have all of the prerequi
 * Have installed the **Azure Functions and Web Jobs Tools** Visual Studio extension and other [Azure Functions prerequisites](https://docs.microsoft.com/en-us/azure/azure-functions/functions-develop-vs#prerequisites)
 * Have logged-in to **Cloud Explorer** in Visual Studio, or installed [**Microsoft Azure Storage Explorer**](https://azure.microsoft.com/en-us/features/storage-explorer/)
 * Updated to .NET Framework 4.6.2
-* Having a REST-client such as [Postman](https://www.getpostman.com/) is convenient but not required.
+* Have installed a REST-client such as [Postman](https://www.getpostman.com/) is convenient but not required.
 
 ## Get started
 
