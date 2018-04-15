@@ -1,24 +1,17 @@
-# How to deploy from Visual Studio
+# Configure app settings
 
-This section will guide you through deploying the application from Visual Studio. We assume you have cloned the repository and that you either are using the `master` branch or have created your own branch from `master`.
+This section will guide you through setting up the applications with required configuration in order to run locally and when deployed in Azure, i.e. the `Debug` and `Release` build configurations.
 
-## Prerequisites
+## Add app settings for GAB.ImageProcessingPipeline.Web
 
-Please make sure you have:
+For this ASP.NET MVC web app we use `HiddenAppSettings.config` and `HiddenAppSettings.Release.config` for secret app settings when in `Debug` and `Release` build configuration. Both have been added to `.gitignore`. These files contain the secret app settings sections used by `web.config` when the application is running.
 
-* Checked the pre-requisites page
-* Cloned the repository
-  * checkout `master` for a finished example
-  * checkout `start-here` if you are doing the assignments
+*Security note: Do not check-in sensitive information into source control! This is one way of avoiding checking in secrets.*
 
-## Add required configuration to GAB.ImageProcessingPipeline.Web
-
-We use hidden `.config` files for `Debug` and `Release` build configuration, i.e. `HiddenAppSettings.config` and `HiddenAppSettings.Release.config`.
-
-1. Open `src\ImageProcessingPipeline\GAB2018.sln`.
+1. In Visual Studio, open the solution file: `src\ImageProcessingPipeline\GAB2018.sln`.
 2. Add a new file to the root of `GAB.ImageProcessingPipeline.Web`: `HiddenAppSettings.config` and paste in:
 
-```
+```xml
 <?xml version="1.0"?>
 <appSettings>
     <add key="APPINSIGHTS_INSTRUMENTATIONKEY" value="## APPLICATION INSIGHTS INSTRUMENTATION KEY ##"/>
@@ -30,7 +23,7 @@ We use hidden `.config` files for `Debug` and `Release` build configuration, i.e
 
 3. Repeat step 2 with new file: `HiddenAppSettings.Release.config`.
 
-Find the app settings values by going through the sections below.
+Continue with the next sections to find each app setting.
 
 ### Application Insights
 
@@ -47,6 +40,7 @@ We recommended that you create an **Application Insights** application. It will 
 ### Azure Storage
 
 #### Copy key1 connection string
+
 1. In the [Azure Portal](https://portal.azure.com), navigate to your Storage Account `nnuggab2018<your initials>`.
 2. Click on `Access keys` on the left-hand side menu and copy the **key1** **Connection String**.
 3. Paste the connection string into your `BlobStorage` app setting in both config-files.
@@ -55,16 +49,18 @@ We recommended that you create an **Application Insights** application. It will 
 
 #### Configure CORS
 
-We need to allow the web app to do requests against Blob Containers in the Azure Storage resource.
+We need to allow the web app to do requests against Blob Containers in the Azure Storage resource. For simplicity we will just whitelist all origins. Don't do this for real-life production-use!
 
-1. Click on `CORS` on the left-hand side menu
-2. Add a simple "Allow all" whitelist rule (don't to this for real-life production-use!):
+1. Click on `CORS` on the left-hand side menu.
+2. Add the "Allow all" whitelist rule by entering:
 
-`Allowed origins`: `*`
-`Allowed verbs`: `<select all>`
-`Allowed headers`: `*`
-`Exposed headers`: `*`
-`Maximum age`: `3600`
+```
+Allowed origins: *
+Allowed verbs: <select all>
+Allowed headers`: *
+Exposed headers`: *
+Maximum age`: 3600
+```
 
 3. Click **Save**.
 
@@ -104,7 +100,7 @@ We need to allow the web app to do HTTP-requests against the functions. We will 
 
 1. Add a new file to the root of `GAB.ImageProcessingPipeline.Functions`: `local.settings.json` and paste in:
 
-```
+```json
 {
     "IsEncrypted": false,
     "Values": {
