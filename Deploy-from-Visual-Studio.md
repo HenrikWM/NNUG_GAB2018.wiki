@@ -11,17 +11,15 @@ In order to run locally and debugging the web app and functions, we can run with
    * `GAB.ImageProcessingPipeline.Functions` should have **Action**: `Start without debugging`.
    * `GAB.ImageProcessingPipeline.Web` should have **Action**: `Start`.
 5. Click **Ok** and press F5. Allow traffic through your Windows Firewall if prompted.
-6. In a browser, navigate to `http://localhost:52116` and try uploading an image to test that everything is working.
+6. In a browser, navigate to `http://localhost:52116/upload` and try uploading an image to test that everything is working.
 
 Images will start to appear as they are processed. 
 
-Tip: View the Azure Functions command-window to see output from the functions as they process the images.
-Tip: Use **Azure Storage Explorer** to watch the files appear in the blob containers as they are processed by the functions.
-
 ### Debugging tips
 
-* Open the dev-console in your browser and watch log messages output progress and status
-* Watch the Azure Functions command-window for logging output from the functions when debugging
+* Open the dev-console in your browser and watch log messages output progress and status.
+* Use **Azure Storage Explorer** to watch the files appear in the blob containers as they are processed by the functions.
+* Watch the Azure Functions command-window for logging output from the functions when debugging.
 * Click on the **Application Insights** button at the top-toolbar to get instrumentation for `GAB.ImageProcessingPipeline.Web` in the current debugging-session.
 
 #### Testing functions with a REST-client
