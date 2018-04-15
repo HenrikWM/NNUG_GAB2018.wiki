@@ -12,7 +12,7 @@ For this ASP.NET MVC web app we'll use `HiddenAppSettings.config` and `HiddenApp
 
 In a command-line window, run:
 
-```bat
+```shell
 cd src\ImageProcessingPipeline\GAB.ImageProcessingPipeline.Web
 
 # Create config-files by copying from the example config-file
