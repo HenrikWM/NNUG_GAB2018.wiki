@@ -21,7 +21,7 @@ Add a new file `HiddenAppSettings.config` to the root of `GAB.ImageProcessingPip
 </appSettings>
 ```
 
-3. Repeat step 2 with new file: `HiddenAppSettings.Release.config`.
+Repeat the previous step with the file: `HiddenAppSettings.Release.config`.
 
 Continue with the next sections to find each app setting.
 
@@ -80,7 +80,7 @@ We need to allow the web app to do HTTP-requests against the functions. We will 
 
 ## App settings for GAB.ImageProcessingPipeline.Functions
 
-1. Add a new file to the root of `GAB.ImageProcessingPipeline.Functions`: `local.settings.json` and paste in:
+Add a new file `local.settings.json` to the root of `GAB.ImageProcessingPipeline.Functions` and copy/paste in:
 
 ```json
 {
@@ -95,18 +95,18 @@ We need to allow the web app to do HTTP-requests against the functions. We will 
 }
 ```
 
-Find the app settings values by going through the sections below.
+Continue with the next sections to find each app setting.
 
 ### AzureWebJobsStorage, AzureWebJobsDashboard and BlobStorage
 
-1. Find the connection string used in the section **Azure Storage**
-2. Paste the connection string into the 3 app settings.
+For simplicity we'll use the same Azure Storage connection string for all three.
 
-We will use the same connection string for simplicity.
+1. Find the connection string for `key1` used in a previous section **Azure Storage**
+2. Paste the connection string into the app settings `AzureWebJobsStorage`, `AzureWebJobsDashboard` and `BlobStorage`.
 
 ### CognitiveServicesApiRoot
 
-*Note: if you want to use the example solution and test *Azure Cognitive Services* and the *Computer Vision API*, continue. If not, skip this part.*
+*Note: if you want to use *Azure Cognitive Services* and the *Computer Vision API*, continue. If not, skip this part.*
 
 1. Navigate to [Cognitive Services](https://azure.microsoft.com/en-us/try/cognitive-services/)
 2. Click on *Get API Key* next to *Computer Vision API*.
@@ -115,7 +115,7 @@ We will use the same connection string for simplicity.
 
 ### CognitiveServicesSubscriptionKey
 
-*Note: if you want to use the example solution and test *Azure Cognitive Services* and the *Computer Vision API*, continue. If not, skip this part.*
+*Note: if you want to use *Azure Cognitive Services* and the *Computer Vision API*, continue. If not, skip this part.*
 
 1. On the same page as step 4 in the previous section, copy the **Key 1**.
 2. Past the key into your `CognitiveServicesSubscriptionKey` app setting.
