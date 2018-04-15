@@ -1,4 +1,4 @@
-# Configure app settings
+# Configuring required app settings
 
 This section will guide you through setting up the applications with required configuration in order to run locally and when deployed in Azure, i.e. the `Debug` and `Release` build configurations.
 
