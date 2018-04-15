@@ -86,6 +86,6 @@ If everything looks good, congratulations! You are ready to begin the [assignmen
 
 *After execuing `deploy.ps1` and waiting, I get the error `The resource operation completed with terminal provisioning state 'Canceled'`*
 
-This usually means some component timed-out during an installation of a resource. Try running the same command again and it should complete successfully.
+This usually means that some Azure resource timed-out during provisioning in the Azure Resource Manager. Just try running the same command again and it should complete successfully the second time.
 
 
