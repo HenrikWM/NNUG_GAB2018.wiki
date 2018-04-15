@@ -24,7 +24,7 @@ Images will start to appear as they are processed.
 
 #### Testing functions with a REST-client
 
-Use cURL or any other REST-client to test the functions by calling the `IngressFunction` with the following parameters:
+Use `curl` or any other REST-client to test the functions by calling the `IngressFunction` with the following parameters:
 
 ```git
 curl -X POST \
