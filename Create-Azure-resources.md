@@ -1,6 +1,6 @@
-# Setting up required Azure resources
+# Create required Azure resources
 
-This section will guide you through setting up the Azure resources needed to run the application in Azure. We will create the necessary Azure resources with a Powershell-script.
+This section will guide you through creating Azure resources needed to run the application in Azure. 
 
 Make sure you have [installed the all of the other prerequisites](https://github.com/HenrikWM/NNUG_GAB2018/wiki#before-you-begin) before proceeding.
 
