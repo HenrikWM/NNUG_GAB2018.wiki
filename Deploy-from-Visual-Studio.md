@@ -10,7 +10,7 @@ In order to run locally and debugging the web app and functions, we can run with
 2. Select **Multiple startup projects**.
    * `GAB.ImageProcessingPipeline.Functions` should have **Action**: `Start without debugging`.
    * `GAB.ImageProcessingPipeline.Web` should have **Action**: `Start`.
-5. Click **Ok** and press F5.
+5. Click **Ok** and press F5. Allow traffic through your Windows Firewall if prompted.
 6. In a browser, navigate to `http://localhost:52116` and try uploading an image to test that everything is working.
 
 Images will start to appear as they are processed. 
