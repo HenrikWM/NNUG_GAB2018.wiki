@@ -20,7 +20,7 @@ The `master` branch contains a final solution reference if you need inspiration 
 
 **Take-away**: You will have published the ASP.NET MVC web application and Azure Functions to Azure using Web Deploy from Visual Studio. 
 
-**Goal**: Your web app is responding at [https://nnuggab2018???web.azurewebsites.net](https://nnuggab2018???web.azurewebsites.net), and uploading images returns processed images from the functions pipeline.
+**Goal**: Your can access the web app at [https://nnuggab2018???web.azurewebsites.net](https://nnuggab2018???web.azurewebsites.net), and uploading images returns processed images from the functions pipeline.
 
 ### Create the Azure resouces
 
