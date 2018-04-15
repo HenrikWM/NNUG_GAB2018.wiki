@@ -10,15 +10,7 @@ Open the solution file `src\ImageProcessingPipeline\GAB2018.sln` to get started.
 
 For this ASP.NET MVC web app we'll use `HiddenAppSettings.config` and `HiddenAppSettings.Release.config` for secret app settings when in `Debug` and `Release` build configuration. These files contain the secret app settings sections used by `web.config` when the application is running.
 
-In a command-line window, run:
-
-```shell
-cd src\ImageProcessingPipeline\GAB.ImageProcessingPipeline.Web
-
-# Create config-files by copying from the example config-file
-copy HiddenAppSettings.config.example HiddenAppSettings.config
-copy HiddenAppSettings.config.example HiddenAppSettings.Release.config
-```
+In Visual Studio, copy the file `HiddenAppSettings.config.example` and paste two new files to the same location. Rename them `HiddenAppSettings.config` and `HiddenAppSettings.Release.config`.
 
 Continue with the next sections to find each app setting.
 
