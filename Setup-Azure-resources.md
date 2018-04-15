@@ -25,7 +25,7 @@ Update-Module -Name Azure
 
 ## Run the Azure deploy-script
 
-At the working copy root you will see a `deploy` folder. This folder contains the files used to create and deploy the Azure resources using **Azure Resource Management**.
+At the working copy root you will see a `deploy` folder. This folder contains the files used to create and deploy the Azure resources using **Azure Resource Manager**.
 
 * `deploy.ps1`: the powershell-script used to orchestrate the deploy
 * `template.json`: the ARM-template that describe the Azure resources needed
