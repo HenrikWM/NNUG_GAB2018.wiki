@@ -4,7 +4,12 @@ This section will guide you through deploying the application from Visual Studio
 
 ## Prerequisites
 
-Before you begin, make sure you have the latest versions of **Visual Studio** and **Azure Functions and Web Job Tools** by installing updates from the **Notifications** flag in Visual Studio.
+Please make sure you have:
+
+* Checked the pre-requisites page
+* Cloned the repository
+  * checkout `master` for a finished example
+  * checkout `start-here` if you are doing the assignments
 
 ## Add required configuration to GAB.ImageProcessingPipeline.Web
 
