@@ -77,6 +77,15 @@ We need to allow the web app to do HTTP-requests against the functions. We will 
 
 ## App settings for GAB.ImageProcessingPipeline.Functions
 
+In a command-line window, run:
+
+```shell
+cd src\ImageProcessingPipeline\GAB.ImageProcessingPipeline.Functions
+
+# Create config-file by copying from the example config-file
+copy local.settings.json.example local.settings.json
+```
+
 Add a new file `local.settings.json` to the root of `GAB.ImageProcessingPipeline.Functions` and copy/paste in:
 
 ```json
