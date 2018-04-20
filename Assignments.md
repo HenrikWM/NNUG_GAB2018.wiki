@@ -1,6 +1,6 @@
 ## Business scenario
 
-You are a developer tasked with creating an image processing pipeline using Azure services. The customer wants you to create an ASP.NET web application for the users to upload images. The web app should immediately show processing status once the image has been received by the pipeline, but it is ok that the user waits until images are processed and shown. It's important that the user sees progress as soon as one processing step has completed its job.
+You are a developer tasked with creating an image processing pipeline using Azure services. The customer wants you to create an ASP.NET web application for the users to upload images. The web app should immediately show processing status once the image has been received by the pipeline, and gets progress-feeback as each step completes processing. It is ok that the user has to wait until images are processed and shown, but the user should see the finished processed image as soon as possible. 
 
 The customer wants the overall solution should be modular by design, so removing and adding modules should be quick and easy, without breaking or impacting other modules.
 
@@ -52,4 +52,6 @@ When complete, try accessing your deployed web app and test it by uploading an i
 
 **Goal**: User sees processed images quicker as you have designed a more efficient solution that does not rely on polling for the image.
 
-Polling is a way of checking at fixed intervals if an expected resource is available. The customer wants the user to see processed image as soon as possible. What other alternatives to polling are there? Can the web app get a notification immediately when the processing of the image is complete and ready to be viewed? 
+Polling is a way of checking if an expected resource is available at a given interval. One might poll at fixed intervals or try intervals with exponential back-off to not hit the server with fixed waves of requests. 
+
+The customer wants the user to see processed image as *soon as possible*. What other alternatives to polling are there? Can the web app get a notification immediately when the processing of the image is complete, and render the image? 
