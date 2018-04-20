@@ -45,7 +45,7 @@ Maximum age`: 3600
 
 1. In the [Azure Portal](https://portal.azure.com), navigate to your Functions App Service `nnuggab2018<your initials>functions`.
 2. Find the **URL** setting and copy the URL.
-3. Paste the URL into your `Endpoints.IngressFunction.BaseUrl` app setting in `HiddenAppSettings.Release.config`. 
+3. Paste the URL into your `IngressFunctionBaseUrl` app setting in `HiddenAppSettings.Release.config`. 
 4. In your `HiddenAppSettings.config`, use `http://localhost:7071`
 
 ### Functions key
