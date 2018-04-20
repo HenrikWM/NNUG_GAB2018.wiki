@@ -1,8 +1,8 @@
 ## Business scenario
 
-You are a developer tasked with creating an image processing pipeline using Azure services. The customer wants you to create an ASP.NET web application for the users to upload images. The web app should immediately show processing status once the image has been received by the pipeline, and gets progress-feeback as each step completes processing. It is ok that the user has to wait until images are processed and shown, but the user should see the finished processed image as soon as possible. 
+You are a developer tasked with creating an image processing pipeline using Azure services. The customer wants you to create an ASP.NET web application for the users to upload images. The web app should immediately show processing status once the image is received by the pipeline, and gets progress-feedback as each step completes processing. It is ok that the user has to wait until images are processed and shown, but the user should see the finished processed image as soon as possible. 
 
-The customer wants the overall solution should be modular by design, so removing and adding modules should be quick and easy, without breaking or impacting other modules.
+The customer wants the overall solution to be modular by design, so removing and adding modules should be quick and easy, without breaking or impacting other modules.
 
 You choose Azure Functions and Azure Storage blob containers for the pipeline, as the functions are modular, trigger-based and can be chained together by having output from one function be an input-trigger for other functions. You find that polling for expected output from each processing step is a good approach, and that this "eventual-consistency" design-decision meets the requirements of the customer.
 
@@ -76,7 +76,7 @@ The `master` branch contains a final solution reference ([overview](https://gith
 
 **Goal**: You can access the web app at [https://nnuggab2018???web.azurewebsites.net](https://nnuggab2018???web.azurewebsites.net) (replacing '???' with your initials), and uploading images returns the image's EXIF-data along with a large, medium and small version of the processed image.
 
-### Create the Azure resouces
+### Create the Azure resources
 
 Follow the [guide for creating the required Azure resources](https://github.com/HenrikWM/NNUG_GAB2018/wiki/Create-Azure-resources) using Powershell and ARM-templates.
 
@@ -495,13 +495,13 @@ The customer wants the user to see the processed image as *soon as possible*. Wh
 
 **Take-away**: You have learnt how to use color-matrices to add other effects to images.
 
-**Goal**: User can see the uploaded image as sepia, with transparancy, as a negative or other new variations of your choice.
+**Goal**: User can see the uploaded image as sepia, with transparency, as a negative or other new variations of your choice.
 
-Give Snapchap some competition by designing new fancy image filters with `ColorMatrix`. Get started by looking for inspiration in `BitmapExtensions.cs`.
+Give Snapchat some competition by designing new fancy image filters with `ColorMatrix`. Get started by looking for inspiration in `BitmapExtensions.cs`.
 
 Resources:
 * [ColorMatrix guide](https://docs.rainmeter.net/tips/colormatrix-guide/)
-* [Recoloing images](https://docs.microsoft.com/en-us/dotnet/framework/winforms/advanced/recoloring-images)
+* [Recoloring images](https://docs.microsoft.com/en-us/dotnet/framework/winforms/advanced/recoloring-images)
 
 ### Challenge 3: Azure Cognitive Services & Computer Vision API - Descriptions and recognizing celebrities and landmarks
 
