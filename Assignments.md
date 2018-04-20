@@ -74,7 +74,7 @@ The `master` branch contains a final solution reference ([overview](https://gith
 
 **Take-away**: You will have published the ASP.NET MVC web application and Azure Functions to Azure using Web Deploy from Visual Studio. 
 
-**Goal**: You can access the web app at [https://nnuggab2018???web.azurewebsites.net](https://nnuggab2018???web.azurewebsites.net) (replacing '???' with your initials), and uploading images returns processed images from the functions pipeline.
+**Goal**: You can access the web app at [https://nnuggab2018???web.azurewebsites.net](https://nnuggab2018???web.azurewebsites.net) (replacing '???' with your initials), and uploading images returns the image's EXIF-data along with a large, medium and small version of the processed image.
 
 ### Create the Azure resouces
 
