@@ -52,6 +52,14 @@ A utility library with helper-classes for configuration, function processing, Az
 
 It also has a set of helper-classes for image manipulation such as image re-sizing, apply color-matrixes and more.
 
+### Data flow between services
+
+Overview of how a pipeline might look using Azure Functions and App Services using blob containers:
+
+![](https://github.com/HenrikWM/NNUG_GAB2018/blob/master/src/Assets/Diagrams/GAB2018%20-%20Diagram%20with%20components%20and%20data%20flow.png)
+
+[View large version](https://github.com/HenrikWM/NNUG_GAB2018/blob/master/src/Assets/Diagrams/GAB2018%20-%20Diagram%20with%20components%20and%20data%20flow.png)
+
 ## Assignments
 
 *Tip: Make sure you are logged-in with your Azure-account in Visual Studio before you begin.*
