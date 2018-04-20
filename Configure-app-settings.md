@@ -1,12 +1,12 @@
 # Configure required app settings
 
-This section will guide you through setting up the applications with required app settings in order to run locally and when deployed in Azure.
+This section will guide you through setting up the applications with required app settings in order to run locally and in Azure.
 
 Open the solution file `src\ImageProcessingPipeline\GAB2018.sln` to get started.
 
 *Security note: Do not check-in sensitive config-files into source control! The config-files used are added to `.gitignore` to prevent check-in of sensitive account details and settings.*
 
-## App settings for GAB.ImageProcessingPipeline.Web
+## Setting up GAB.ImageProcessingPipeline.Web
 
 For this ASP.NET MVC web app we'll use `HiddenAppSettings.config` and `HiddenAppSettings.Release.config` for secret app settings when in `Debug` and `Release` build configuration. These files contain the secret app settings sections used by `web.config` when the application is running.
 
@@ -19,16 +19,16 @@ Continue with the next sections to find each app setting.
 #### Copy key1 connection string
 
 1. In the [Azure Portal](https://portal.azure.com), navigate to your Storage Account `nnuggab2018<your initials>`.
-2. Click on `Access keys` on the left-hand side menu and copy the **key1** **Connection String**.
-3. Paste the connection string into your `BlobStorage` app setting in both config-files.
+2. Click on **Access keys** on the left-hand side menu and copy the **key1** **Connection String**.
+3. Paste the connection string into your `BlobStorage` app setting in `HiddenAppSettings.config` and `HiddenAppSettings.Release.config`.
 
 *Note: You could use separate Azure Storage accounts for local development and deployed application but for simplicity's sake we will use the same in both environments.*
 
 #### Configure CORS
 
-We need to allow the web app to do requests against Blob Containers in the Azure Storage resource. For simplicity we will just whitelist all origins. Don't do this for real-life production-use!
+We need to allow the web app to make requests against the blob containers. For simplicity we will just whitelist all origins. *Don't do this for real-life production-use!*
 
-1. Click on `CORS` on the left-hand side menu.
+1. Click on **CORS** on the left-hand side menu.
 2. Add the "Allow all" whitelist rule by entering:
 
 ```
@@ -67,7 +67,7 @@ We need to allow the web app to do HTTP-requests against the functions. We will 
 2. Delete the existing entries and add a new with only `*`.
 3. Click **Save**.
 
-## App settings for GAB.ImageProcessingPipeline.Functions
+## Setting up GAB.ImageProcessingPipeline.Functions
 
 In Visual Studio at the project root, rename the `local.settings.json.example` file to `local.settings.json`.
 
