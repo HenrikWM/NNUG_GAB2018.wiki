@@ -31,7 +31,7 @@ curl -X POST \
   https://nnuggab2018<your initials>functions.azurewebsites.net/api/ingress \
   -H 'Cache-Control: no-cache' \
   -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
-  -H 'x-functions-key: <your function key>' \
+  -H 'x-functions-key: <your functions key>' \
   -F 'file=@<path to your image file>'
 ```
 
@@ -61,7 +61,7 @@ You can test the function by using any REST-client, see the section **Testing fu
 
 In order to publish the web app we need to create a Publish Profile:
 
-1. In Visual Studio, right-click on the `GAB.ImageProcessingPipeline.Functions` project and select **Publish**
+1. In Visual Studio, right-click on the `GAB.ImageProcessingPipeline.Web` project and select **Publish**
 2. In the **Pick a publish target** window select **Select Existing**, find your `nnuggab2018<your initials>web` app service.
 3. Click **Ok**.
 
