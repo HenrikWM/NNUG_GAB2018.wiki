@@ -514,3 +514,10 @@ Use **Azure Cognitive Services** and the **Computer Vision API** to get an image
 Resources:
 * [Computer Vision API](https://westus.dev.cognitive.microsoft.com/docs/services/56f91f2d778daf23d8ec6739/)
 
+### Challenge 4: Experiment with other types of Function-triggers
+
+**Take-away**: You have learnt about other types of Function-triggers and have implemented some in order to improve the architecture design by being more time and/or resource efficient.
+
+**Goal**: Given you have a working solution with `BlobTrigger` as triggers, now try to improve it by switching from `BlobTrigger` (and perhaps also Blob Containers?) to use other types of Function-triggers such as Event hub, Web hooks, Queue storage, Service bus and others. The end-user should experience the improvements as quicker time-to-results in the User Interface. How much quicker can you get the results?
+
+Remove the use of `BlobTrigger` and try to use another type of trigger. Can you get away with just using simple web hooks, or even queue messages perhaps? 
