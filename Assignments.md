@@ -12,7 +12,7 @@ You start off with two services `GAB.ImageProcessingPipeline.Web` and `GAB.Image
 
 #### GAB.ImageProcessingPipeline.Web
 
-An ASP.NET Web Application that handles the user interaction and uploads an image to the pipeline. 
+*An ASP.NET Web Application that handles the user interaction and uploads an image to the pipeline.*
 
 You have created an `UploadController` that uploads the image to an `IngressFunction`. This function's job is to save the image as a blob in the blob container `imagepipeline-originals` so that this triggers other functions.
 
@@ -28,7 +28,7 @@ An **Application Insights** service is available in Visual Studio when debugging
 
 #### GAB.ImageProcessingPipeline.Functions
 
-An Azure Functions project with functions used in the pipeline.
+*An Azure Functions project with functions used in the pipeline.*
 
 `IngressFunction` receives the HTTP-POST from the ASP.NET Web Application with the user's image, and saves it as a blob to blob container `imagepipeline-originals`.
 
@@ -48,7 +48,7 @@ When deployed to Azure you can enable logging by finding the functions service `
 
 #### GAB.ImageProcessingPipeline.Common
 
-A utility library with helper-classes for configuration, function processing, Azure Storage etc. 
+*A utility library with helper-classes for configuration, function processing, Azure Storage etc.*
 
 It also has a set of helper-classes for image manipulation such as image re-sizing, apply color-matrixes and more.
 
