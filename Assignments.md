@@ -48,8 +48,8 @@ When complete, try accessing your deployed web app and test it by uploading an i
 
 ### Polling - the best we can do?
 
-Polling is a way of checking at fixed intervals if an expected resource is available. The customer wants the user to see processed image as soon as possible. What other alternatives to polling are there? Can the web app get a notification immediately when the processing of the image is complete and ready to be viewed? 
-
 **Take-away**: You have learnt about other approaches to get a resource once it's ready to be served to the user.
 
 **Goal**: User sees processed images quicker as you have designed a more efficient solution that does not rely on polling for the image.
+
+Polling is a way of checking at fixed intervals if an expected resource is available. The customer wants the user to see processed image as soon as possible. What other alternatives to polling are there? Can the web app get a notification immediately when the processing of the image is complete and ready to be viewed? 
