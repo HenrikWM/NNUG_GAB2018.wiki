@@ -286,7 +286,7 @@ Deploy to Azure and test the new functionality when you're done with local testi
 
 >*Want an extra challenge? See "Challenge 2: Color matrices - more than just grayscaling" below*
 
-## Assignment 3 - Add Azure Cognitive Services module
+## Assignment 3 - Add a Cognitive Services module
 
 **Take-away**: You have learnt how to use **Azure Cognitive Services** and **Computer Vision API** to extract tags and categories from an image, and display them as a new pipeline module.
 
