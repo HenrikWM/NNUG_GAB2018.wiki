@@ -1,5 +1,13 @@
 ## Business scenario
 
+You are a developer tasked with creating an image processing pipeline using Azure services. The customer wants you to create an ASP.NET web application for the users to upload images. The web app should immediately show processing status once the image has been received by the pipeline, but it is ok that the user waits until images are processed and shown. It's important that the user sees progress as soon as one processing step has completed its job.
+
+The customer wants the overall solution should be modular by design, so removing and adding modules should be quick and easy, without breaking or impacting other modules.
+
+You choose Azure Functions and Azure Storage blob containers for the pipeline, as the functions are modular, trigger-based and can be chained together by having output from one function be an input-trigger for other functions. You find that polling for expected output from each processing step is a good approach, and that this "eventual-consistency" design-decision meets the requirements of the customer.
+
+You choose to design 
+
 ## Assignments
 
 *Tip: Make sure you are logged-in with your Azure-account in Visual Studio before you begin.*
@@ -35,3 +43,12 @@ When complete, try accessing your deployed web app and test it by uploading an i
 ## Assignment 3 - xx
 
 ## Assignment 4 - xx
+
+## Challenges
+
+### Polling - the best we can do?
+
+Polling is a way of checking at fixed intervals if an expected resource is available. The customer wants the user to see processed image as soon as possible. What other alternatives to polling are there? Can the web app get a notification immediately when the processing of the image is complete and ready to be viewed? 
+
+**Take-away**: You have learnt about other approaches to get a resource once it's ready to be served to the user.
+**Goal**: User sees processed images quicker as you have designed a more efficient solution that does not rely on polling for the image.
