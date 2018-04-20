@@ -60,7 +60,7 @@ It also has a set of helper-classes for image manipulation such as image re-sizi
 
 Clone the repository and check out the `start-here` branch.
 
-The `master` branch contains a final solution reference if you need inspiration or get stuck. It contains example functions for: image scaling, EXIF-extraction, image matrixes, Cognitive Services tags & categories and more.
+The `master` branch contains a final solution reference if you need inspiration or get stuck. It contains example functions for: image scaling, EXIF-extraction, image matrices, Cognitive Services metadata extraction and more.
 
 ## Assignment 1 - Deploying the web app and functions to Azure
 
