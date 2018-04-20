@@ -61,7 +61,7 @@ The functions are deployed with Function-authorization, meaning we can use a que
 
 #### Configure CORS
 
-We need to allow the web app to do HTTP-requests against the functions. We will use a simple wildcard for now, do not run this in production-scenarios!
+We need to allow the web app to do HTTP-requests against the functions. We will use a simple wildcard for now. *Don't do this for real-life production-use!*
 
 1. Click on the **Platform features** tab, and click on the **CORS** link under **API** title.
 2. Delete the existing entries and add a new with only `*`.
@@ -82,17 +82,17 @@ For simplicity we'll use the same Azure Storage connection string for all three.
 
 ### CognitiveServicesApiRoot
 
-*Note: if you want to use *Azure Cognitive Services* and the *Computer Vision API*, continue. If not, skip this part.*
+*Note: if you want to use **Azure Cognitive Services** and the **Computer Vision API**, continue. If not, skip this part.*
 
 1. Navigate to [Cognitive Services](https://azure.microsoft.com/en-us/try/cognitive-services/).
-2. Click on *Get API Key* next to *Computer Vision API* and log in with your Azure account.
-3. Accepting terms & conditions.
+2. Click on **Get API Key** next to **Computer Vision API** and log in with your Azure account.
+3. Accept terms & conditions and proceed to next page.
 4. Copy the **Endpoint** URL.
 5. Paste the URL into your `CognitiveServicesApiRoot` app setting.
 
 ### CognitiveServicesSubscriptionKey
 
-*Note: if you want to use *Azure Cognitive Services* and the *Computer Vision API*, continue. If not, skip this part.*
+*Note: if you want to use **Azure Cognitive Services** and the **Computer Vision API**, continue. If not, skip this part.*
 
 1. On the same page as step 4 in the previous section, copy the **Key 1**.
 2. Past the key into your `CognitiveServicesSubscriptionKey` app setting.
