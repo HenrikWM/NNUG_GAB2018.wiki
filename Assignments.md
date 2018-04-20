@@ -68,7 +68,7 @@ Overview of how a pipeline might look using Azure Functions and App Services usi
 
 Clone the repository and check out the `start-here` branch.
 
-The `master` branch contains a final solution reference ([overview](https://github.com/HenrikWM/NNUG_GAB2018/blob/master/src/Assets/Diagrams/GAB2018%20-%20Diagram%20for%20final%20solution%20example.png)) if you need inspiration or get stuck with code. It contains example functions for: image scaling, EXIF-extraction, image matrices, Cognitive Services metadata extraction and more.
+The `master` branch contains a final solution reference ([overview](https://github.com/HenrikWM/NNUG_GAB2018/blob/master/src/Assets/Diagrams/GAB2018%20-%20Diagram%20for%20final%20solution%20example.png)) if you need inspiration or get stuck with code. It contains example modules and functions for: image scaling, EXIF-extraction, image matrices, Cognitive Services metadata extraction and more.
 
 ## Assignment 1 - Deploying the web app and functions to Azure
 
