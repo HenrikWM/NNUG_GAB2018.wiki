@@ -62,6 +62,9 @@ When complete, open the [Azure portal](https://portal.azure.com) and find the re
 **Website App service**: 
 `nnuggab2018<your initials>web`
 
+**Application Insights** (used by the Website App Service):
+`nnuggab2018<your initials>appinsights`
+
 **Functions App service**: 
 `nnuggab2018<your initials>functions`
 
