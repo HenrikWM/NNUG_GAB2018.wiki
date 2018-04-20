@@ -6,7 +6,7 @@
 
 ### Get started
 
-Clone the repository and checkout the `start-here` branch.
+Clone the repository and check out the `start-here` branch.
 
 The `master` branch contains a final solution reference if you need inspiration or get stuck. It contains example functions for: image scaling, EXIF-extraction, image matrixes, Cognitive Services tags & categories and more.
 
