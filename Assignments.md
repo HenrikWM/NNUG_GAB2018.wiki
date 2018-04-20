@@ -203,12 +203,24 @@ public string SmallColorMatrixContainerUrl => StorageBaseUrl + BlobContainers.Co
 
 6. In the `GAB.ImageProcessingPipeline.Functions` project, add 3 new functions for processing the large, medium and small images: `ColorMatrixLargeFunction.cs`, `ColorMatrixMediumFunction.cs` and `ColorMatrixSmallFunction.cs`.
 
-Each function should be triggered by the corresponding size's blob container. In `ColorMatrixLargeFunction`, add a `BlobTrigger` that listens to `BlobContainers.ScaledSmall`. The Blob-output should go into `BlobContainers.ColorMatrixSmall`. Repeat for the other two functions. Use the following for the `Run()` body in all 3:
+Each function should be triggered by the corresponding size's blob container. In `ColorMatrixLargeFunction`, add a `BlobTrigger` that listens to `BlobContainers.ScaledSmall`. The Blob-output should go into `BlobContainers.ColorMatrixSmall`. Repeat for the other two functions. Use the following template (replace the '???'):
 
 ```cs
-AppSettings.TrackWriterLogAll(log);
+// TODO Assignment 2: replace '???'
+public static class ???
+{
+    [FunctionName("???")]
+    public static async Task Run(
+        [BlobTrigger(??? + "/{name}", Connection = Constants.BlobStorageConnectionName)] Stream imageStream,
+        [Blob(??? + "/" + ColorMatrixProcessor.OutputFileName, FileAccess.ReadWrite)] CloudBlockBlob imageBlob,
+        string name,
+        TraceWriter log)
+    {
+        AppSettings.TrackWriterLogAll(log);
 
-await ColorMatrixProcessor.Process(imageStream, imageBlob, name, log);
+        await ColorMatrixProcessor.Process(imageStream, imageBlob, name, log);
+    }
+}
 ```
 
 7. Add a new C#-class `ColorMatrixProcessor` in `GAB.ImageProcessingPipeline.Common\Functions`:
@@ -246,11 +258,15 @@ public static class ColorMatrixProcessor
 
 Test your new module. When you upload an image you should see 3 greyscaled images appear in the new module's section.
 
+Deploy to Azure and test the new functionality when you're done with local testing.
+
+>*Want an extra challenge? See "Challenge 2: Color matrices - more than just grayscaling" below*
+
 ## Assignment 3 - Add Azure Cognitive Services module
 
 **Take-away**: You have learnt how to use **Azure Cognitive Services** and **Computer Vision API** to extract tags and categories from an image, and display them as a new pipeline module.
 
-**Goal**: User can see AI-generated metadata (tags and categories) about the uploaded image.
+**Goal**: User can see metadata (tags and categories) about the uploaded image.
 
 1. In the `GAB.ImageProcessingPipeline.Web` project, add a new Partial View `CognitiveServices.cshtml` in the `Views\Shared` folder:
 
@@ -360,16 +376,28 @@ Add new constant to the `All` string-array at the top of the class.
 public string CognitiveServicesContainerUrl => StorageBaseUrl + BlobContainers.CognitiveServices + "/";
 ```
 
-6. In the `GAB.ImageProcessingPipeline.Functions` project, add a new function for extracting Computer Vision metadata: `CognitiveServicesFunction.cs`.
+6. In the `GAB.ImageProcessingPipeline.Functions` project, add a new function for extracting metadata: `CognitiveServicesFunction.cs`.
 
 The function should be triggered by the original image blob container. In `CognitiveServicesFunction`, add a `BlobTrigger` that listens to `BlobContainers.Originals`. The Blob-output should go into `BlobContainers.CognitiveServices` as a json-file.
 
-Use the following for the `Run()` body:
+Use the following template:
 
 ```cs
-AppSettings.TrackWriterLogAll(log);
+// TODO Assignment 3: replace '???'
+public static class ???
+{
+    [FunctionName("???")]
+    public static async Task Run(
+        [BlobTrigger(??? + "/{name}", Connection = Constants.BlobStorageConnectionName)] Stream image,
+        [Blob(???, FileAccess.ReadWrite)] CloudBlockBlob jsonBlob,
+        string name,
+        TraceWriter log)
+    {
+        AppSettings.TrackWriterLogAll(log);
 
-await CognitiveServicesProcessor.Process(image, jsonBlob, name, log);
+        await CognitiveServicesProcessor.Process(image, jsonBlob, name, log);
+    }
+}
 ```
 
 7. Add a new C#-class `CognitiveServicesProcessor` in `GAB.ImageProcessingPipeline.Common\Functions`:
@@ -409,7 +437,7 @@ public static class CognitiveServicesProcessor
         var subscriptionKey = AppSettings.CognitiveServicesSubscriptionKey;
         var apiRoot = AppSettings.CognitiveServicesApiRoot;
 
-        // TODO Assignment 3: specify the visual features you want
+        // TODO Assignment 3: specify the visual features you want (tags and categories)
         var features = ???
         
         // TODO Assignment 3: create a VisionServiceClient
@@ -421,19 +449,23 @@ public static class CognitiveServicesProcessor
 }
 ```
 
-Test your new module. When you upload an image you should receive tags and categories from the **Computer Vision API** in the new module's section.
+Test your new module. When you upload an image you should receive tags and categories from the **Computer Vision API** in the new module's section. 
+
+Deploy to Azure and test the new functionality when you're done with local testing.
+
+>*Want an extra challenge? See "Challenge 3: Azure Cognitive Services & Computer Vision API - Descriptions and recognizing celebrities and landmarks" below*
 
 ## Challenges
 
 ### Challenge 1: Polling - the best we can do?
 
-**Take-away**: You have learnt about other approaches to get a resource once it's ready to be served to the user.
+**Take-away**: You have learnt about other approaches for a client get a resource once it's ready to be served to the user.
 
-**Goal**: User sees processed images quicker as you have designed a more efficient solution that does not rely on polling for the image.
+**Goal**: User sees processed images quicker as you have designed a more efficient solution that does not rely on polling for the processed image.
 
-Polling is a way of checking if an expected resource is available at a given interval. One might poll at fixed intervals or try intervals with exponential back-off to not hit the server with fixed waves of requests. 
+Polling is a way of checking if an expected resource is available at a given interval, once the resource is available the polling stops. One might poll at fixed intervals or try intervals with exponential back-off to not hit the server with fixed waves of requests. In stead of the server telling each client when the resource is ready, the client asks at regular intervals. This scales very well at the cost of eventually getting the resource, instead of immediately getting it.
 
-The customer wants the user to see processed image as *soon as possible*. What other alternatives to polling are there? Can the web app get a notification immediately when the processing of the image is complete, and render the image? 
+The customer wants the user to see the processed image as *soon as possible*. What other alternatives to polling are there? Can the web app get a notification from somewhere immediately when the processing of the image is complete, and then render the image immediately? 
 
 ### Challenge 2: Color matrices - more than just grayscaling
 
