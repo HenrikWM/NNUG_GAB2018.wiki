@@ -31,27 +31,17 @@ At the working copy root you will see a `deploy` folder. This folder contains th
 * `template.json`: the ARM-template that describe the Azure resources needed
 * `parameters.json`: the ARM-template parameters needed by `template.json`
 
-Let's re-use the same Powershell session from before. Clone the repository:
+Let's re-use the same Powershell session from before. 
 
-```powershell
-git clone https://github.com/HenrikWM/NNUG_GAB2018
-```
-
-Navigate to the folder with the ARM-templates and deploy-script:
-
-```powershell
-cd deploy
-```
-
-Open `parameters.json` in a text-editor and enter your initials in the `value` property of the `your_initials` parameter object.
-
-To allow scripts to run, run the command:
+1. Navigate to the `deploy`.
+2. Open `parameters.json` in a text-editor and enter your initials in the `value` property of the `your_initials` parameter object.
+3. To allow scripts to run, run the command:
 
 ```powershell
 Set-ExecutionPolicy RemoteSigned
 ```
 
-Now let's execute the deploy-script:
+4. Now let's execute the deploy-script:
 
 ```powershell
 # Replace values for 'subscriptionId' and 'resourceGroupName' 
