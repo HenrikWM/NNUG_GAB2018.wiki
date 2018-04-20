@@ -24,7 +24,7 @@ To serve the JavaScript with configuration from the back-end you have decided to
 
 An Azure Functions project with functions used in the pipeline.
 
-`IngressFunction` received the HTTP-POST from the ASP.NET Web Application with the user's image, and saves it as a blob to blob container `imagepipeline-originals`.
+`IngressFunction` receives the HTTP-POST from the ASP.NET Web Application with the user's image, and saves it as a blob to blob container `imagepipeline-originals`.
 
 `ExifFunction` is a function that extracts image EXIF-data. It received a `BlobTrigger` when the image blob appears in the `imagepipeline-originals` and saves extracted EXIF-data to a json-file in the `imagepipeline-exif` blob container.
 
