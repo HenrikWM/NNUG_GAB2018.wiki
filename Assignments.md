@@ -20,6 +20,12 @@ In the `Index` view for the `Index` action of your controller you have created J
 
 To serve the JavaScript with configuration from the back-end you have decided to JavaScript-serialize the C#-class `JsConfig`, and create a config-object `imagePipelineApp` at page load in `_Layout.cshtml`.
 
+##### Logging and debugging
+
+Client-side logging is available on the `Upload` page in the `dev console` in your browser. Each module polls for the expected resource until it's available and will log the progress to the console.
+
+An **Application Insights** service is available in Visual Studio when debugging, and when deployed in Azure. Look for the resource `nnuggab2018<your initials>appinsights` in the Azure portal.
+
 #### GAB.ImageProcessingPipeline.Functions
 
 An Azure Functions project with functions used in the pipeline.
@@ -29,6 +35,16 @@ An Azure Functions project with functions used in the pipeline.
 `ExifFunction` is a function that extracts image EXIF-data. It received a `BlobTrigger` when the image blob appears in the `imagepipeline-originals` and saves extracted EXIF-data to a json-file in the `imagepipeline-exif` blob container.
 
 `ScalerFunction` is a function that scales the image into 3 different image dimensions. It also gets triggered by a blob appearing in `imagepipeline-originals`. It outputs an image-blob for each image-dimension into the blob containers: `imagepipeline-scaled-lg`, `imagepipeline-scaled-md` and `imagepipeline-scaled-sm`.
+
+##### Logging and debugging
+
+Tracing will output in the Functions console window when debugging locally. 
+
+When deployed to Azure you can enable logging by finding the functions service `nnuggab2018<your initials>functions` and:
+
+1. Click the tab **Platform features**. 
+2. Enable logging by clicking on **Diagnostic logs** and setup logging. 
+3. Click on the **Log streaming** link to watch the traces from all of the functions.
 
 #### GAB.ImageProcessingPipeline.Common
 
