@@ -22,8 +22,19 @@ To serve the JavaScript with configuration from the back-end you have decided to
 
 #### GAB.ImageProcessingPipeline.Functions
 
+An Azure Functions project with functions used in the pipeline.
+
+`IngressFunction` received the HTTP-POST from the ASP.NET Web Application with the user's image, and saves it as a blob to blob container `imagepipeline-originals`.
+
+`ExifFunction` is a function that extracts image EXIF-data. It received a `BlobTrigger` when the image blob appears in the `imagepipeline-originals` and saves extracted EXIF-data to a json-file in the `imagepipeline-exif` blob container.
+
+`ScalerFunction` is a function that scales the image into 3 different image dimensions. It also gets triggered by a blob appearing in `imagepipeline-originals`. It outputs an image-blob for each image-dimension into the blob containers: `imagepipeline-scaled-lg`, `imagepipeline-scaled-md` and `imagepipeline-scaled-sm`.
+
 #### GAB.ImageProcessingPipeline.Common
 
+A utility library with helper-classes for configuration, function processing, Azure Storage etc. 
+
+It also has a set of helper-classes for image manipulation such as image re-sizing, apply color-matrixes and more.
 
 ## Assignments
 
