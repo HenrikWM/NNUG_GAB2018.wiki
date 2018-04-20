@@ -6,7 +6,24 @@ The customer wants the overall solution should be modular by design, so removing
 
 You choose Azure Functions and Azure Storage blob containers for the pipeline, as the functions are modular, trigger-based and can be chained together by having output from one function be an input-trigger for other functions. You find that polling for expected output from each processing step is a good approach, and that this "eventual-consistency" design-decision meets the requirements of the customer.
 
-You choose to design 
+### The services
+
+You start off with two services `GAB.ImageProcessingPipeline.Web` and `GAB.ImageProcessingPipeline.Functions` plus a shared utility library.
+
+#### GAB.ImageProcessingPipeline.Web
+
+An ASP.NET Web Application that handles the user interaction and uploads an image to the pipeline. 
+
+You have created an `UploadController` that uploads the image to an `IngressFunction`. This function's job is to save the image as a blob in the blob container `imagepipeline-originals` so that this triggers other functions.
+
+In the `Index` view for the `Index` action of your controller you have created JavaScript that triggers an Ajax-upload of the image to the `UploadFileAsync` action of the `UploadController`. As per the modular design requirement, you have created a separate Partial View for each processing module along with a separate module JavaScript-file.
+
+To serve the JavaScript with configuration from the back-end you have decided to JavaScript-serialize the C#-class `JsConfig`, and create a config-object `imagePipelineApp` at page load in `_Layout.cshtml`.
+
+#### GAB.ImageProcessingPipeline.Functions
+
+#### GAB.ImageProcessingPipeline.Common
+
 
 ## Assignments
 
