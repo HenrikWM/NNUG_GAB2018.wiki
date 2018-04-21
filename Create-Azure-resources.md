@@ -41,6 +41,7 @@ Let's re-use the same Powershell session from before.
 
 1. Navigate to the `deploy`.
 2. Open `parameters.json` in a text-editor and enter your initials in the `value` property of the `your_initials` parameter object.
+    * **Important**: use **LOWERCASE** initials, otherwise the storage account will fail to create because it doesn't support uppercases in its name.
 3. To allow scripts to run, run the command:
 
 ```powershell
