@@ -6,9 +6,12 @@ Make sure you have [installed the all of the other prerequisites](https://github
 
 ## Get the Azure Powershell cmdlets
 
-To install the module containing the cmdlets, run the following command in an elevated PowerShell session:
+To install the module containing the cmdlets, we need to allow  run the following command in an elevated PowerShell session:
 
 ```powershell
+# Allow unrestricted scripts to run. You can also scope this to just apply to the deploy.ps1 script
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
 # Get the NuGet package provider first
 Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force
 
